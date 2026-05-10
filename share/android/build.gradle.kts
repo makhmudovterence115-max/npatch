@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "org.lsposed.npatch.share"
+    namespace = "com.atlas.patch.share"
 
     buildFeatures {
         androidResources = false

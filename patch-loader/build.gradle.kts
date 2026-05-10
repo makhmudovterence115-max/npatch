@@ -1,5 +1,3 @@
-import java.util.Locale
-
 plugins {
     alias(libs.plugins.agp.app)
 }
@@ -25,7 +23,8 @@ android {
             path("src/main/jni/CMakeLists.txt")
         }
     }
-    namespace = "org.lsposed.npatch.loader"
+    namespace = "com.atlas.patch.loader"
+    ndkVersion = "29.0.14206865"
 }
 
 androidComponents.onVariants { variant ->
@@ -70,4 +69,7 @@ dependencies {
     implementation(projects.share.java)
 
     implementation(libs.gson)
+}
+tasks.matching { it.name.contains("createDebugApkListingFileRedirect") }.configureEach {
+    dependsOn(":meta-loader:packageDebug")
 }

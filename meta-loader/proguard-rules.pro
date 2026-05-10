@@ -1,4 +1,4 @@
--keep class org.lsposed.npatch.metaloader.LSPAppComponentFactoryStub {
+-keep class com.atlas.patch.metaloader.LSPAppComponentFactoryStub {
     public static byte[] dex;
     <init>();
 }

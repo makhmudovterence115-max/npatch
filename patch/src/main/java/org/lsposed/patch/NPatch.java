@@ -1,10 +1,10 @@
 package org.lsposed.patch;
 
-import static org.lsposed.npatch.share.Constants.CONFIG_ASSET_PATH;
-import static org.lsposed.npatch.share.Constants.EMBEDDED_MODULES_ASSET_PATH;
-import static org.lsposed.npatch.share.Constants.LOADER_DEX_ASSET_PATH;
-import static org.lsposed.npatch.share.Constants.ORIGINAL_APK_ASSET_PATH;
-import static org.lsposed.npatch.share.Constants.PROXY_APP_COMPONENT_FACTORY;
+import static com.atlas.patch.share.Constants.CONFIG_ASSET_PATH;
+import static com.atlas.patch.share.Constants.EMBEDDED_MODULES_ASSET_PATH;
+import static com.atlas.patch.share.Constants.LOADER_DEX_ASSET_PATH;
+import static com.atlas.patch.share.Constants.ORIGINAL_APK_ASSET_PATH;
+import static com.atlas.patch.share.Constants.PROXY_APP_COMPONENT_FACTORY;
 
 import com.android.tools.build.apkzlib.sign.SigningExtension;
 import com.android.tools.build.apkzlib.sign.SigningOptions;
@@ -25,9 +25,9 @@ import com.wind.meditor.utils.NodeValue;
 import com.wind.meditor.utils.PermissionType;
 
 import org.apache.commons.io.FilenameUtils;
-import org.lsposed.npatch.share.Constants;
-import org.lsposed.npatch.share.LSPConfig;
-import org.lsposed.npatch.share.PatchConfig;
+import com.atlas.patch.share.Constants;
+import com.atlas.patch.share.LSPConfig;
+import com.atlas.patch.share.PatchConfig;
 import org.lsposed.patch.util.ApkSignatureHelper;
 import org.lsposed.patch.util.JavaLogger;
 import org.lsposed.patch.util.Logger;
@@ -338,14 +338,18 @@ public class NPatch {
                 // do not put libnpatch.so into apk!lib because x86 native bridge causes crash
                 for (String arch : ARCHES) {
                     String entryName = "assets/npatch/so/" + arch + "/libnpatch.so";
-                    try (var is = getClass().getClassLoader().getResourceAsStream(entryName)) {
+                    InputStream is = getClass().getClassLoader().getResourceAsStream(entryName);
+                    if (is == null) {
+                        logger.d("Skipping missing arch: " + arch);
+                        continue;
+                    }
+                    try (is) {
                         dstZFile.add(entryName, is, false); // no compress for so
                     } catch (Throwable e) {
-                        // More exception info
-                        throw new PatchError("Error when adding native lib", e);
+                        throw new PatchError("Error when adding native lib: " + entryName, e);
                     }
                     logger.d("added " + entryName);
-                }
+        }
 
                 logger.i("Embedding modules...");
                 embedModules(dstZFile);

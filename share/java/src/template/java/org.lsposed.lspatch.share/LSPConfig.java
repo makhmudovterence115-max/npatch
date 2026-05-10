@@ -1,4 +1,4 @@
-package org.lsposed.npatch.share;
+package com.atlas.patch.share;
 
 public class LSPConfig {
 

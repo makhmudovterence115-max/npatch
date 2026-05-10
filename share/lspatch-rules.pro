@@ -1,11 +1,11 @@
--keepnames class org.lsposed.lspd.deopt.*
--keepnames class org.lsposed.lspd.hooker.** { *; }
--keepnames class org.lsposed.lspd.impl.LSPosedContext
--keepnames class org.lsposed.lspd.impl.LSPosedHelper
--keepnames class org.lsposed.lspd.impl.LSPosedHookCallback
--keepnames class org.lsposed.lspd.util.Hookers
--keepnames class org.lsposed.lspd.util.LspModuleClassLoader
--keepnames class org.lsposed.lspd.util.MetaDataReader
+-keepnames class com.atlas.revised.deopt.*
+-keepnames class com.atlas.revised.hooker.** { *; }
+-keepnames class com.atlas.revised.impl.LSPosedContext
+-keepnames class com.atlas.revised.impl.LSPosedHelper
+-keepnames class com.atlas.revised.impl.LSPosedHookCallback
+-keepnames class com.atlas.revised.util.Hookers
+-keepnames class com.atlas.revised.util.LspModuleClassLoader
+-keepnames class com.atlas.revised.util.MetaDataReader
 
 -repackageclasses org.lsposed.external
 -keepattributes SourceFile,LineNumberTable

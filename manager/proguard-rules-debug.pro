@@ -1,8 +1,8 @@
 -dontobfuscate
 -keep class com.beust.jcommander.** { *; }
--keep class org.lsposed.npatch.Patcher$Options { *; }
--keep class org.lsposed.npatch.share.LSPConfig { *; }
--keep class org.lsposed.npatch.share.PatchConfig { *; }
+-keep class com.atlas.patch.Patcher$Options { *; }
+-keep class com.atlas.patch.share.LSPConfig { *; }
+-keep class com.atlas.patch.share.PatchConfig { *; }
 -keepclassmembers class org.lsposed.patch.NPatch {
     private <fields>;
 }

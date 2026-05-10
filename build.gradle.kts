@@ -18,6 +18,7 @@ buildscript {
     repositories {
         google()
         mavenCentral()
+        mavenLocal()
     }
     dependencies {
         classpath("org.eclipse.jgit:org.eclipse.jgit:7.3.0.202506031305-r")
@@ -46,7 +47,7 @@ val (coreCommitCount, coreLatestTag) = FileRepositoryBuilder().setGitDir(rootPro
     }.getOrNull() ?: (1 to "1.0")
 
 // sync from https://github.com/JingMartix/LSPosed/blob/master/build.gradle.kts
-val defaultManagerPackageName by extra("org.lsposed.npatch")
+val defaultManagerPackageName by extra("com.atlas.patch")
 val apiCode by extra(100)
 val verCode by extra(commitCount)
 val verName by extra("0.7.2")
@@ -55,7 +56,7 @@ val coreVerName by extra(coreLatestTag)
 val androidMinSdkVersion by extra(27)
 val androidTargetSdkVersion by extra(36)
 val androidCompileSdkVersion by extra(36)
-val androidCompileNdkVersion by extra("29.0.13599879")
+val androidCompileNdkVersion by extra("29.0.14206865")
 val androidBuildToolsVersion by extra("36.0.0")
 val androidSourceCompatibility by extra(JavaVersion.VERSION_21)
 val androidTargetCompatibility by extra(JavaVersion.VERSION_21)
@@ -108,7 +109,7 @@ fun Project.configureBaseExtension() {
                     arguments += "-DEXTERNAL_ROOT=${File(rootDir.absolutePath, "core/external")}"
                     arguments += "-DCORE_ROOT=${File(rootDir.absolutePath, 
                     "core/core/src/main/jni")}"
-                    abiFilters("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+                    abiFilters("arm64-v8a", "armeabi-v7a")
                     val flags = arrayOf(
                         "-Wall",
                         "-Qunused-arguments",

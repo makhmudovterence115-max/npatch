@@ -47,7 +47,7 @@ android {
         kotlinCompilerExtensionVersion = "1.5.15"
     }
 
-    namespace = "org.lsposed.npatch"
+    namespace = "com.atlas.patch"
 
     applicationVariants.all {
         kotlin.sourceSets {

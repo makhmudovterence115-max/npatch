@@ -48,9 +48,9 @@ namespace lspd {
                 { "android.app.AndroidApp", "android.app.AndroidApp"},
                 { "android.content.res.XRes", "android.content.res.XRes"},
                 { "android.content.res.XModule", "android.content.res.XModule"},
-                { "org.lsposed.lspd.core.", "org.lsposed.lspd.core."},
-                { "org.lsposed.lspd.nativebridge.", "org.lsposed.lspd.nativebridge."},
-                { "org.lsposed.lspd.service.", "org.lsposed.lspd.service."},
+                { "com.atlas.revised.core.", "com.atlas.revised.core."},
+                { "com.atlas.revised.nativebridge.", "com.atlas.revised.nativebridge."},
+                { "com.atlas.revised.service.", "com.atlas.revised.service."},
         };
     };
 }
